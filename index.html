@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería de Tiro con LED - 100% Local</title>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #111;
+            color: white;
+            font-family: sans-serif;
+            height: 100vh;
+            overflow: hidden;
+        }
+        #estado {
+            background: #222;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            color: #ffcc00;
+            font-weight: bold;
+        }
+        #contenedor {
+            position: relative;
+            width: 640px;
+            height: 480px;
+            border: 3px solid #333;
+            background-color: #000;
+        }
+        video, canvas {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+        }
+        #videoOculto {
+            display: none;
+        }
+        #marcador {
+            font-size: 26px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Galería de Tiro (Rastreo LED Rojo)</h1>
+    <div id="estado">Esperando aprobación de la cámara...</div>
+    
+    <div id="contenedor">
+        <video id="videoOculto" autoplay playsinline></video>
+        <canvas id="juegoCanvas" width="640" height="480"></canvas>
+    </div>
+    <div id="marcador">Puntos: 0</div>
+
+    <script src="tiro.js"></script>
+</body>
+</html>
